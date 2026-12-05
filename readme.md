@@ -54,3 +54,15 @@ Ownership
 NOFA AI Factory™ / NOFA Business Consulting, LLC
 
 This is a demonstration project. No open-source license is granted by this README; add a LICENSE file if public reuse is intended.
+
+Map-only release
+- This branch contains only the browser prototype, pinned Leaflet 1.9.4 assets and a dependency-free static builder. It contains no property-data engine, Firebase integration, API routes, scheduled jobs or live-data credentials.
+- Build: `npm run build:static`. Vercel explicitly uses this command and serves only `public/`; installation is offline with lifecycle scripts disabled.
+- `PUBLIC_CARTO_BASEMAPS_KEY` is optional public browser configuration. The builder HTML-escapes it into ignored `public/index.html`, leaving tracked HTML empty. Never substitute a property-data key or server credential.
+- No configured map key means no CARTO tile requests; the warning, demo markers, filters and lead workflows still work. Linked OpenStreetMap/CARTO attribution remains visible.
+- A Production-only Vercel variable is injected on a new Production build, not on Preview builds or into an existing deployment. A Preview without the key is expected to show the configuration warning.
+- Before merging: confirm the actual CARTO key is registered for commercial use, its website restriction is exactly `maryland-sellerscout-ai.vercel.app`, and `PUBLIC_CARTO_BASEMAPS_KEY` targets the correct Vercel Production project/environment. Do not broaden restrictions for Preview.
+- Keep external property-data controls disabled and the request cap at zero. They are not consumed by this static release; no backend is included.
+- This release authorizes a PR and its automatic Preview only. Production merge/deployment, real tile checks and paid services still require separate approval.
+- CARTO's published commercial free tier is 1 million tile requests per UTC month across the customer's keys; confirm current terms/remaining allowance before live use. Required attribution stays visible. Do not proxy/cache tiles server-side or remove provider watermarks.
+- Official integration and terms: https://carto.com/basemaps/ and https://carto.com/legal/basemap-terms/
