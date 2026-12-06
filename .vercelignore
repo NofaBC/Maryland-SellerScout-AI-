@@ -1,0 +1,9 @@
+.git
+.env*
+.vercel
+node_modules
+public
+private
+*.log
+*-service-account*.json
+readme.md
