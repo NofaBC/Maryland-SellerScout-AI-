@@ -8,5 +8,8 @@
   },
   "scripts": {
     "build:static": "node scripts/build-static.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
